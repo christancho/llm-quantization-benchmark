@@ -1,13 +1,14 @@
-# Educative Model Training
+# LLM Quantization Benchmark
 
-A Python project for loading and testing large language models (LLMs) with different quantization strategies across various hardware platforms.
+A benchmarking tool for comparing LLM quantization techniques across different hardware platforms. Measures memory footprint, inference latency, and performance trade-offs with detailed comparative analysis.
 
 ## Features
 
 - **Multi-platform support**: Automatically detects and uses the appropriate device (CUDA, MPS, CPU)
-- **Model quantization**: Demonstrates 8-bit quantization (CUDA) and FP16 precision (MPS/CPU)
-- **Memory profiling**: Includes utilities for tracking model memory footprint
-- **Hugging Face integration**: Uses transformers and accelerate for efficient model loading
+- **Quantization benchmarking**: Compares 8-bit quantization (CUDA) and FP16 precision (MPS/CPU)
+- **Memory profiling**: Detailed memory footprint tracking and analysis
+- **Performance metrics**: Measures and compares inference latency across configurations
+- **Hugging Face integration**: Seamless model loading via transformers and accelerate
 
 ## Requirements
 
@@ -35,17 +36,17 @@ You'll need a Hugging Face token from https://huggingface.co/settings/tokens (re
 
 ## Usage
 
-### Quantized Model
+### Run Benchmark
 ```bash
 python quantization.py
 ```
 
-Loads the Llama 3.1 8B model with adaptive quantization:
-- **CUDA devices**: Uses 8-bit quantization via BitsAndBytes
-- **MPS (Apple Silicon)**: Falls back to FP16 precision
-- **CPU**: Uses FP16 precision
+Executes a comprehensive comparison benchmark of the Llama 3.1 8B model across quantization methods:
+- **CUDA devices**: 8-bit quantization via BitsAndBytes
+- **MPS (Apple Silicon)**: FP16 precision
+- **CPU**: FP16 precision
 
-Generates text based on the prompt "Portugal is".
+Outputs a detailed comparison table with memory and latency metrics.
 
 ## Project Structure
 
@@ -59,29 +60,30 @@ Generates text based on the prompt "Portugal is".
 
 ## Utilities
 
-### `humanize_bytes()`
-Converts byte counts to human-readable format:
+### `humanize_bytes(bytes_value, decimal_places=2)`
+Converts byte counts to human-readable format for memory metrics reporting:
 ```python
 from utils import humanize_bytes
 
-humanize_bytes(1048576)   # "1.00 MB"
-humanize_bytes(1234567890)  # "1.15 GB"
+humanize_bytes(1048576)          # "1.00 MB"
+humanize_bytes(1234567890)       # "1.15 GB"
+humanize_bytes(29920000000, 1)   # "29.9 GB"
 ```
 
-## Hardware Notes
+## Hardware Compatibility
 
 ### Apple Silicon (M1/M2/M3)
-- Uses MPS (Metal Performance Shaders) for GPU acceleration
-- **Limitation**: 8-bit quantization not supported; BitsAndBytes only works with CUDA
-- Falls back to FP16 precision (~50% memory savings compared to FP32)
-- Recommended for 8B models with 16GB+ RAM
-- Requires Python 3.12 for optimal compatibility
+- GPU acceleration via Metal Performance Shaders (MPS)
+- **Constraint**: 8-bit quantization unavailable (BitsAndBytes CUDA-only)
+- Uses FP16 as quantization method (~50% memory savings vs. FP32)
+- Optimal for 8B models with 16GB+ unified memory
+- Requires Python 3.12 for full compatibility
 
 ### NVIDIA GPUs
-- Uses CUDA with full 8-bit quantization support (75% memory savings)
-- Faster inference compared to other platforms
-- Requires NVIDIA-compiled PyTorch and CUDA toolkit
+- CUDA-enabled 8-bit quantization via BitsAndBytes (75% memory savings)
+- Superior inference performance with optimized CUDA kernels
+- Requires CUDA-compatible PyTorch installation
 
 ## License
 
-Educative purposes only.
+MIT License - See LICENSE file for details.
