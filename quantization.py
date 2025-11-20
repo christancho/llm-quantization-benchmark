@@ -1,7 +1,7 @@
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 import torch
 import time
-from utils import humanize_bytes
+from utils import humanize_bytes, humanize_seconds
 
 # Detect available device
 if torch.cuda.is_available():
@@ -47,7 +47,7 @@ original_time = time.time() - start_time
 
 original_text = tokenizer.batch_decode(response, skip_special_tokens=True)[0]
 print(f"Response: {original_text}")
-print(f"Time taken: {original_time:.2f} seconds")
+print(f"Time taken: {humanize_seconds(original_time)} ({original_time:.2f}s)")
 
 results["original"] = {
     "memory": original_memory,
@@ -100,7 +100,7 @@ quantized_time = time.time() - start_time
 
 quantized_text = tokenizer.batch_decode(response, skip_special_tokens=True)[0]
 print(f"Response: {quantized_text}")
-print(f"Time taken: {quantized_time:.2f} seconds")
+print(f"Time taken: {humanize_seconds(quantized_time)} ({quantized_time:.2f}s)")
 
 results["quantized"] = {
     "memory": quantized_memory,
@@ -127,7 +127,7 @@ time_difference = ((time_quantized - time_original) / time_original) * 100
 print(f"\n{'Metric':<25} {'Original':<25} {'Quantized':<25} {'Difference':<15}")
 print("-" * 90)
 print(f"{'Memory Footprint':<25} {humanize_bytes(memory_original):<25} {humanize_bytes(memory_quantized):<25} {memory_difference:+.1f}%")
-print(f"{'Inference Time':<25} {time_original:.2f}s{'':<18} {time_quantized:.2f}s{'':<18} {time_difference:+.1f}%")
+print(f"{'Inference Time':<25} {humanize_seconds(time_original):<25} {humanize_seconds(time_quantized):<25} {time_difference:+.1f}%")
 print(f"{'Data Types':<25} {str(results['original']['dtypes']):<25} {results['quantized']['method']:<25}")
 
 print("\n" + "=" * 70)
