@@ -65,3 +65,54 @@ def humanize_seconds(seconds):
         parts.append(f"{secs}s")
 
     return " ".join(parts)
+
+
+def calculate_throughput(num_tokens, time_seconds):
+    """
+    Calculate tokens per second throughput.
+
+    Args:
+        num_tokens: Number of tokens generated
+        time_seconds: Time taken in seconds
+
+    Returns:
+        float: Tokens per second
+
+    Examples:
+        >>> calculate_throughput(100, 10)
+        10.0
+        >>> calculate_throughput(50, 2.5)
+        20.0
+    """
+    if time_seconds <= 0:
+        return 0.0
+    return num_tokens / time_seconds
+
+
+def calculate_semantic_similarity(text1, text2):
+    """
+    Calculate semantic similarity between two texts using embeddings.
+
+    Args:
+        text1: First text
+        text2: Second text
+
+    Returns:
+        float: Cosine similarity score (0-1, where 1 is identical)
+
+    Note:
+        Requires sentence-transformers to be installed.
+    """
+    from sentence_transformers import SentenceTransformer
+    import numpy as np
+
+    model = SentenceTransformer("all-MiniLM-L6-v2")
+
+    embeddings = model.encode([text1, text2])
+
+    # Calculate cosine similarity
+    similarity = np.dot(embeddings[0], embeddings[1]) / (
+        np.linalg.norm(embeddings[0]) * np.linalg.norm(embeddings[1])
+    )
+
+    return float(similarity)
