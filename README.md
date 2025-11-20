@@ -79,18 +79,6 @@ Data Types                {torch.float32}           FP16
 └── README.md           # This file
 ```
 
-## Utilities
-
-### `humanize_bytes(bytes_value, decimal_places=2)`
-Converts byte counts to human-readable format for memory metrics reporting:
-```python
-from utils import humanize_bytes
-
-humanize_bytes(1048576)          # "1.00 MB"
-humanize_bytes(1234567890)       # "1.15 GB"
-humanize_bytes(29920000000, 1)   # "29.9 GB"
-```
-
 ## Hardware Compatibility
 
 ### Apple Silicon (M1/M2/M3)
