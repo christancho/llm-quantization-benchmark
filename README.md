@@ -48,6 +48,27 @@ Executes a comprehensive comparison benchmark of the Llama 3.1 8B model across q
 
 Outputs a detailed comparison table with memory and latency metrics.
 
+## Example Results
+
+### MacBook Pro M1 16GB (Llama 3.1 8B)
+
+```
+Metric                    Original                  Quantized                 Difference
+──────────────────────────────────────────────────────────────────────────────────────────
+Model Size (RAM)          29.92 GB                  14.96 GB                  -50.0%
+Inference Time            27m 50s                   1h 28m 14s                +217.0%
+Throughput                0.09 tok/s                0.03 tok/s                -68.5%
+Peak Memory (Inference)   29.92 GB                  14.96 GB                  -50.0%
+Output Similarity         N/A                       0.672
+Data Types                {torch.float32}           FP16
+```
+
+**Key Insights:**
+- **50% memory savings** with FP16 quantization enables running 8B models on 16GB unified memory
+- **Trade-off**: Significant speed reduction on Apple Silicon (MPS not optimized for FP16)
+- **Output quality**: 0.672 semantic similarity indicates quantization preserves model meaning reasonably well
+- On NVIDIA GPUs, the speed trade-off is typically reversed (faster inference with 8-bit quantization)
+
 ## Project Structure
 
 ```
